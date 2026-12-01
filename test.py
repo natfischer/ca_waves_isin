@@ -1,3 +1,6 @@
+import upset
+from upsetplot import from_indicators, UpSet
+
 import toolboxes.toolbox_nf as nf
 import matplotlib.pyplot as plt
 import numpy as np
@@ -139,12 +142,12 @@ import pandas as pd
 import scipy
 import h5py
 
-data_path = "A:\\shared\\iyorulmaz\\Calcium_Imaging_Aufnahmen\\Tiff\\single_fish\\single_fish_rec8_with_Ketamin\\"
-file_names = ["rec8_5_fish_50Vcm_4s_withketamine_2p5mm_fish1.tif",
-             "rec8_5_fish_50Vcm_4s_withketamine_2p5mm_fish2.tif",
-             "rec8_5_fish_50Vcm_4s_withketamine_2p5mm_fish3.tif",
-             "rec8_5_fish_50Vcm_4s_withketamine_2p5mm_fish4.tif",
-             "rec8_5_fish_50Vcm_4s_withketamine_2p5mm_fish5.tif"]
+data_path = "A:\\shared\\iyorulmaz\\Calcium_Imaging_Aufnahmen\\Tiff\\single_fish\\single_fish_rec14_with_Ketamin\\"
+file_names = ["rec14_4_fish_50Vcm_4s_withketamine_2p5mm_fish1.tif",
+             "rec14_4_fish_50Vcm_4s_withketamine_2p5mm_fish2.tif",
+             "rec14_4_fish_50Vcm_4s_withketamine_2p5mm_fish3.tif",
+             "rec14_4_fish_50Vcm_4s_withketamine_2p5mm_fish4.tif"]
+            # "rec13_5_fish_50Vcm_4s_withketamine_2p5mm_fish5.tif"]
 
 fs = 0.25 #[Hz] [fps] frame per second 900/3600 = 0,25 # sampling frequency # Alle 4 Sekunden ein Bild gemacht
 mean_traces = []
@@ -253,57 +256,6 @@ plt.title('Mortality rate')
 plt.ylabel('Mortality [%]')
 plt.show()
 
-#load multiple fish
-import toolboxes.toolbox_nf as nf
-import matplotlib.pyplot as plt
-import numpy as np
-import pandas as pd
-import scipy
-import h5py
-
-data_path = "A:\\shared\\iyorulmaz\\Calcium_Imaging_Aufnahmen\\Tiff\\single_fish\\Testordner_python\\"
-file_names = ["rec1_5_fish_50Vcm_4s_withketamine_2p5mm_fish1.tif",
-             "rec1_5_fish_50Vcm_4s_withketamine_2p5mm_fish3.tif",
-             "rec1_5_fish_50Vcm_4s_withketamine_2p5mm_fish4.tif",
-             "rec2_5_fish_50Vcm_4s_withketamine_2p5mm_fish1.tif",
-             "rec2_5_fish_50Vcm_4s_withketamine_2p5mm_fish2.tif",
-              "rec2_5_fish_50Vcm_4s_withketamine_2p5mm_fish3.tif",
-              "rec2_5_fish_50Vcm_4s_withketamine_2p5mm_fish4.tif",
-              "rec2_5_fish_50Vcm_4s_withketamine_2p5mm_fish5.tif",
-              "rec3_5_fish_50Vcm_4s_withketamine_2p5mm_fish1.tif",
-              "rec3_5_fish_50Vcm_4s_withketamine_2p5mm_fish2.tif",
-              "rec3_5_fish_50Vcm_4s_withketamine_2p5mm_fish3.tif",
-              "rec3_5_fish_50Vcm_4s_withketamine_2p5mm_fish5.tif",
-              "rec4_5_fish_50Vcm_4s_withketamine_2p5mm_fish1.tif",
-              "rec4_5_fish_50Vcm_4s_withketamine_2p5mm_fish1.tif",
-              "rec4_5_fish_50Vcm_4s_withketamine_2p5mm_fish2.tif",
-              "rec4_5_fish_50Vcm_4s_withketamine_2p5mm_fish4.tif",
-              "rec4_5_fish_50Vcm_4s_withketamine_2p5mm_fish5.tif"]
-
-fs = 0.25 #[Hz] [fps] frame per second 900/3600 = 0,25 # sampling frequency # Alle 4 Sekunden ein Bild gemacht
-mean_traces = []
-
-for file in file_names:
-
-    rec = nf.read_tif(data_path + file)
-    mean_trace = []
-    for im in rec:
-        mean_trace.append(np.mean(im))
-
-    mean_traces.append(np.array(mean_trace))
-
-t = np.linspace(0, rec.shape[0]/fs,rec.shape[0]) / 60
-
-plt.figure()
-for trace, rec in zip(mean_traces, file_names):
-    plt.plot(t, trace, label=rec) # fluo-werte gegen zeit
-plt.xlabel('time [min]')
-plt.ylabel('mean fluorescence [a.u.]') #arbitrary units
-plt.legend()
-plt.show()
-
-#Mean trace mit und ohne ketamin
-
 #mean trace
 #CLOSEUP RECORDING
 import toolboxes.toolbox_nf as nf
@@ -348,3 +300,22 @@ plt.boxplot([group_natalie, group_marius, group_isin], tick_labels = ['Control (
 plt.title('Mortality rate')
 plt.ylabel('Mortality [%]')
 plt.show()
+
+
+# UPSET PLOT
+import pandas as pd
+import matplotlib.pyplot as plt
+import numpy as np
+import upsetplot as upset
+
+data = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv", delimiter=';')
+
+data = data[(data["recording"] > 6) & (data["dead_next_day"] == 1)]
+
+data = data.drop(index=[41, 42, 47, 60, 61])
+data = data.iloc[:, [0, 3, 8, 9, 10]]
+regions = data[["amount_tail", "amount_brain", "amount_body"]] > 0
+
+print(data)
+print(regions)
+
