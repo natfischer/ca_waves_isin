@@ -219,22 +219,6 @@ plt.ylabel('Mean fluorescence [a.u.]')
 plt.legend()
 plt.show()
 
-#Boxplot mine and Lara next to each other
-import pandas as pd
-import matplotlib.pyplot as plt
-
-death_data_isin = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv", delimiter=';')
-death_data_lara =pd.read_csv("A:\\shared\\iyorulmaz\\from_natalie\\lara_ullmann_recordings\\ketamine_shock_screening_results.csv" , delimiter=';')
-group_isin= death_data_isin.groupby("recording")["dead_next_day"].mean()*100
-group_lara = death_data_lara.groupby("recording")["dead_next_day"].mean()*100
-print(group_isin)
-print(group_lara)
-
-plt.boxplot([group_isin, group_lara], tick_labels = ['Isins Data with Ketamin', 'Laras Data with Ketamin'])
-plt.title('Mortality rate with Ketamin')
-plt.ylabel('Mortality [%]')
-plt.show()
-
 #Boxplot Natalies, meine, laras nebeneinander
 
 import pandas as pd
@@ -302,20 +286,89 @@ plt.ylabel('Mortality [%]')
 plt.show()
 
 
-# UPSET PLOT
+#Upset-Plot - Dead
 import pandas as pd
 import matplotlib.pyplot as plt
-import numpy as np
 import upsetplot as upset
+import numpy as np
 
+# CSV-Datei einlesen
 data = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv", delimiter=';')
 
+# Nur tote Fische ab Recording 7
 data = data[(data["recording"] > 6) & (data["dead_next_day"] == 1)]
 
-data = data.drop(index=[41, 42, 47, 60, 61])
-data = data.iloc[:, [0, 3, 8, 9, 10]]
-regions = data[["amount_tail", "amount_brain", "amount_body"]] > 0
+# Bestimmte Zeilen entfernen
+data = data.drop(index=[41, 42, 47, 59, 60, 67])
 
-print(data)
-print(regions)
+# Gewünschte Spalten
+regions = data[["recording", "fish_number", "dead_next_day", "amount_tail", "amount_brain", "amount_body"]]
 
+# Boolean
+regions["tail"] = regions["amount_tail"] > 0
+regions["brain"] = regions["amount_brain"] > 0
+regions["body"] = regions["amount_body"] > 0
+
+# Keine Welle
+regions["no_wave"] = False
+
+regions.loc[
+    (regions["tail"] == False) &
+    (regions["brain"] == False) &
+    (regions["body"] == False), "no_wave"] = True
+
+# Daten für UpSetPlot auswählen
+upset_data = regions[["tail", "brain", "body", "no_wave"]]
+
+upset_data = upset.from_indicators(upset_data)
+
+plot_upset = upset.UpSet(
+    upset_data,
+    subset_size="count") # zählt die fische pro kombi
+
+plot_upset.plot()
+plt.ylabel('Anzahl der Fische')
+plt.xlabel('Gesamtanzahl der Fische pro Kategorie') #PROBLEEEEM
+plt.show()
+
+
+#Upset-Plot - Alive
+import matplotlib.pyplot as plt
+import upsetplot as upset
+import pandas as pd
+
+# CSV-Datei einlesen
+data = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv", delimiter=';')
+
+# Nur lebende Fische ab Recording 7
+data = data[(data["recording"] > 6) & (data["dead_next_day"] == 0)]
+
+# Gewünschte Spalten
+regions = data[["recording", "fish_number", "dead_next_day", "amount_tail", "amount_brain", "amount_body"]]
+
+# Boolean
+regions["tail"] = regions["amount_tail"] > 0
+regions["brain"] = regions["amount_brain"] > 0
+regions["body"] = regions["amount_body"] > 0
+
+# Keine Welle
+regions["no_wave"] = False
+
+regions.loc[
+    (regions["tail"] == False) &
+    (regions["brain"] == False) &
+    (regions["body"] == False), "no_wave"] = True
+
+# Daten für UpSetPlot auswählen
+upset_data = regions[["tail", "brain", "body", "no_wave"]]
+
+upset_data = upset.from_indicators(upset_data)
+
+plot = upset.UpSet(
+    upset_data,
+    subset_size="count") # zählt die fische pro kombi
+
+plot.plot()
+plt.ylabel('Anzahl der Fische')
+plt.xlabel('Gesamtanzahl der Fische pro Kategorie') #PROBLEEEEM
+plt.show()
