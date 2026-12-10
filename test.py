@@ -372,3 +372,54 @@ plot.plot()
 plt.ylabel('Anzahl der Fische')
 plt.xlabel('Gesamtanzahl der Fische pro Kategorie') #PROBLEEEEM
 plt.show()
+
+# Boxplot Wellentypen PINK
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+wellen = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv" , delimiter=';')
+
+wellen = wellen[(wellen ["recording"] > 6)]
+wellen = wellen.drop(index=[41, 42, 47, 59, 60, 67])
+
+plt.boxplot([wellen["amount_tail"],
+             wellen["amount_brain"],
+             wellen["amount_body"]],
+            tick_labels=["Schwanzwellen", "Hirnwellen", "Körperwellen"],
+            patch_artist=True,
+            boxprops=dict(facecolor="pink", color="deeppink"),
+            medianprops=dict(color="deeppink"),
+            whiskerprops=dict(color="deeppink"),
+            capprops=dict(color="deeppink"),
+            flierprops=dict(markerfacecolor="deeppink",
+                            markeredgecolor="deeppink"))
+
+plt.ylabel("Anzahl der Wellen")
+plt.title("Verteilung der verschiedenen Wellentypen bei 51 Fischen")
+plt.show()
+
+# Boxplot Wellentypen BABYBLUE
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+wellen = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv" , delimiter=';')
+
+wellen = wellen[(wellen ["recording"] > 6)]
+wellen = wellen.drop(index=[41, 42, 47, 59, 60, 67])
+
+plt.boxplot([wellen["amount_tail"],
+             wellen["amount_brain"],
+             wellen["amount_body"]],
+            tick_labels=["Schwanzwellen", "Hirnwellen", "Körperwellen"],
+            patch_artist=True,
+            boxprops=dict(facecolor="lightblue", color="steelblue"),
+            medianprops=dict(color="steelblue"),
+            whiskerprops=dict(color="steelblue"),
+            capprops=dict(color="steelblue"),
+            flierprops=dict(markerfacecolor="lightblue",
+                            markeredgecolor="steelblue"))
+plt.ylabel("Anzahl der Wellen")
+plt.title("Verteilung der verschiedenen Wellentypen bei 51 Fischen")
+plt.show()
