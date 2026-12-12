@@ -263,7 +263,7 @@ def plot_upset(data_df, which_dead, dead_alive, plot_rel, colour=["#060606", "au
                     yerr = np.array([[max(0.0, y - ci_low)], [max(0.0, ci_up - y)]])
                     inter_ax.errorbar(x_pos, y, yerr=yerr, ecolor="magenta", elinewidth=2, capthick=2, fmt="none")
 
-  return fig_upset, wave_upset, filter_df, wave_cats2
+   return fig_upset, wave_upset, filter_df, wave_cats2
 
 # Wilson Confidence Interval (credit to David)
 # for mathematics: google "confidence interval proportion" :)
