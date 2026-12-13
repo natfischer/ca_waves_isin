@@ -312,8 +312,30 @@ plt.ylabel("Anzahl der Wellen")
 plt.title("Verteilung der verschiedenen Wellentypen bei 51 Fischen")
 plt.show()
 
-# Boxplot Wellentypen BABYBLUE ab rec 7
+#Boxplot Wellentypen Babyblue alle rec
+import pandas as pd
+import matplotlib.pyplot as plt
 
+wellen = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv" , delimiter=';')
+
+wellen = wellen.drop(index=[7, 11,18,24,41, 42, 47, 59, 60, 67])
+
+plt.boxplot([wellen["amount_tail"],
+             wellen["amount_brain"],
+             wellen["amount_body"]],
+            tick_labels=["Schwanzwellen", "Hirnwellen", "Körperwellen"],
+            patch_artist=True,
+            boxprops=dict(facecolor="lightblue", color="steelblue"),
+            medianprops=dict(color="steelblue"),
+            whiskerprops=dict(color="steelblue"),
+            capprops=dict(color="steelblue"),
+            flierprops=dict(markerfacecolor="lightblue",
+                            markeredgecolor="steelblue"))
+plt.ylabel("Anzahl der Wellen")
+plt.title("Verteilung der verschiedenen Wellentypen bei 77 Fischen")
+plt.show()
+
+# Boxplot Wellentypen BABYBLUE ab rec 7
 import pandas as pd
 import matplotlib.pyplot as plt
 
@@ -336,6 +358,34 @@ plt.boxplot([wellen["amount_tail"],
 plt.ylabel("Anzahl der Wellen")
 plt.title("Verteilung der verschiedenen Wellentypen bei 51 Fischen")
 plt.show()
+
+#Boxplot Ketamin alle rec
+import pandas as pd
+import matplotlib.pyplot as plt
+
+death_data_wketamin = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv", delimiter=';')
+
+death_data_wketamin = death_data_wketamin.drop(index=[7, 11, 18, 24, 41, 42, 47, 59, 60, 67])
+
+group_all = death_data_wketamin.groupby("recording")["dead_next_day"].mean()*100
+
+plt.boxplot(
+    group_all,
+    patch_artist=True,
+    boxprops=dict(facecolor="lightblue", color="steelblue"),
+    medianprops=dict(color="steelblue"),
+    whiskerprops=dict(color="steelblue"),
+    capprops=dict(color="steelblue"),
+    flierprops=dict(markerfacecolor="lightblue",
+                    markeredgecolor="steelblue"))
+
+plt.title("Mortalitätsrate mit Ketamin")
+plt.ylabel("Mortalitätsrate [%]")
+plt.xlabel("Ketamin (18 Recordings, 77 Fische)")
+plt.xticks([])
+plt.show()
+median_wert = group_all.median()
+print("Median:", median_wert, "%")
 
 #Boxplot ketamin ab recording 7
 
@@ -362,12 +412,44 @@ plt.boxplot(
 plt.title("Mortalitätsrate mit Ketamin")
 plt.ylabel("Mortalitätsrate [%]")
 plt.xlabel("Ketamin (12 Recordings, 37 Fische)")
+plt.xticks([])
 plt.show()
 
 median_wert = group_box.median()
 print("Median:", median_wert, "%")
 
-#Boxplot Control und Ketamingruppe nebeneinander
+#Boxplot Control und Ketamin alle rec
+import pandas as pd
+import matplotlib.pyplot as plt
+
+w_keta = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv", delimiter=';')
+o_keta = pd.read_csv("A:\\shared\\iyorulmaz\\nur_elektroschock.csv", delimiter=';')
+
+w_keta = w_keta.drop(index=[7, 11, 18, 24, 41, 42, 47, 59, 60, 67])
+
+wgroup_keta = w_keta.groupby("recording")["dead_next_day"].mean() * 100
+ogroup_keta = o_keta.groupby("recording")["dead_next_day"].mean() * 100
+
+plt.figure(figsize=(12, 6))
+
+plt.boxplot(
+    [ogroup_keta, wgroup_keta], tick_labels=[ "Control (n = 20 Recordings, 70 Fische)", "Ketamin (n = 18 Recordings, 77 Fische)"],
+    patch_artist=True,
+    boxprops=dict(facecolor="lightblue", color="steelblue"),
+    medianprops=dict(color="steelblue"),
+    whiskerprops=dict(color="steelblue"),
+    capprops=dict(color="steelblue"),
+    flierprops=dict(markerfacecolor="lightblue",
+                    markeredgecolor="steelblue"))
+
+plt.ylabel("Mortalitätsrate [%]")
+plt.title("Mortalitätsrate von Kontroll- und Ketamingruppe")
+plt.show()
+
+print("Median Control:", ogroup_keta.median(), "%")
+print("Median Ketamin:", wgroup_keta.median(), "%")
+
+#Boxplot Control und Ketamingruppe nebeneinander ab rec7
 
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -395,13 +477,50 @@ plt.boxplot(
 
 plt.ylabel("Mortalitätsrate [%]")
 plt.title("Mortalitätsrate von Kontroll- und Ketamingruppe")
-
 plt.show()
 
 print("Median Control:", ogroup_keta.median(), "%")
 print("Median Ketamin:", wgroup_keta.median(), "%")
 
-#Boxplot Control, Tricaine, Ketamin nebeneinander
+#Boxplot Control, Tricain, Ketamin alle rec
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+death_data_natalie = pd.read_csv("A:\\shared\\iyorulmaz\\natalie_marius_ohneketa.csv", delimiter=';')
+death_data_marius = pd.read_csv("A:\\shared\\iyorulmaz\\tricaine.csv", delimiter=';')
+death_data_isin = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv", delimiter=';')
+
+death_data_isin = death_data_isin.drop(index=[7, 11, 18, 24, 41, 42, 47, 59, 60, 67])
+
+group_natalie = death_data_natalie.groupby("recording")["dead_next_day"].mean()*100
+group_marius = death_data_marius.groupby("recording")["dead_next_day"].mean()*100
+group_isin = death_data_isin.groupby("recording")["dead_next_day"].mean()*100
+
+print(group_natalie)
+print(group_marius)
+print(group_isin)
+
+plt.boxplot([group_natalie, group_marius, group_isin], tick_labels = ['Control (n = 20 Recordings 70 Fische)',
+                                                                         'Tricain (n = 12 Recordings 53 Fische)',
+                                                                         'Ketamin (n = 18 Recordings 77 Fische)'],
+    patch_artist=True,
+    boxprops=dict(facecolor="lightblue", color="steelblue"),
+    medianprops=dict(color="steelblue"),
+    whiskerprops=dict(color="steelblue"),
+    capprops=dict(color="steelblue"),
+    flierprops=dict(markerfacecolor="lightblue",
+                    markeredgecolor="steelblue"))
+
+plt.title('Mortalitätsrate von Kontroll-, Tricain- und Ketamingruppe')
+plt.ylabel('Mortality [%]')
+plt.show()
+
+print("Median Control:", group_natalie.median(), "%")
+print("Median Tricaine:", group_marius.median(), "%")
+print("Median Ketamin:", group_isin.median(), "%")
+
+#Boxplot Control, Tricaine, Ketamin ab rec 7
 
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -432,7 +551,7 @@ plt.boxplot(
                     markeredgecolor="steelblue"))
 
 plt.ylabel("Mortalitätsrate [%]")
-plt.title("Mortalitätsrate von Kontroll- und Ketamingruppe")
+plt.title("Mortalitätsrate von Kontroll-, Tricain- und Ketamingruppe")
 
 plt.show()
 
@@ -440,7 +559,46 @@ print("Median Control:", controlgroup.median(), "%")
 print("Median Tricaine:", tricainegroup.median(), "%")
 print("Median Ketamin:", wgroup_keta.median(), "%")
 
-#Boxplot Control Tricaine Ketamin(Lara) Ketamin(Isin) nebeneinander
+#Boxplot Control Tricain Keta(Lara) Keta(Isin) alle rec
+import matplotlib.pyplot as plt
+import pandas as pd
+
+w_keta = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv", delimiter=';')
+control = pd.read_csv("A:\\shared\\iyorulmaz\\nur_elektroschock.csv", delimiter=';')
+tricaine = pd.read_csv("A:\\shared\\iyorulmaz\\tricaine.csv" , delimiter=';')
+lara_keta =pd.read_csv("A:\\shared\\iyorulmaz\\from_natalie\\lara_ullmann_recordings\\ketamine_shock_screening_results.csv" , delimiter=';')
+
+w_keta = w_keta.drop(index=[7, 11, 18, 24, 41, 42, 47, 59, 60, 67])
+
+wgroup_keta = w_keta.groupby("recording")["dead_next_day"].mean() * 100
+controlgroup = control.groupby("recording")["dead_next_day"].mean() * 100
+tricainegroup = tricaine.groupby("recording")["dead_next_day"].mean() * 100
+laragroup = lara_keta.groupby("recording")["dead_next_day"].mean() * 100
+
+plt.figure(figsize=(12, 6))
+plt.boxplot(
+    [controlgroup, tricainegroup, laragroup, wgroup_keta], tick_labels=["Control (n = 20 Recordings, 70 Fische)",
+                                                               "Tricaine (n = 12 Recordings, 53 Fische",
+                                                               "Ketamin(Lara) (n = 6 Recordings, 25 Fische)",
+                                                               "Ketamin(Isin) (n = 18 Recordings, 77 Fische)"],
+    patch_artist=True,
+    boxprops=dict(facecolor="lightblue", color="steelblue"),
+    medianprops=dict(color="steelblue"),
+    whiskerprops=dict(color="steelblue"),
+    capprops=dict(color="steelblue"),
+    flierprops=dict(markerfacecolor="lightblue",
+                    markeredgecolor="steelblue"))
+
+plt.ylabel("Mortalitätsrate [%]")
+plt.title("Mortalitätsrate von Kontroll-, Tricain- und Ketamingruppen")
+plt.show()
+
+print("Median Control:", controlgroup.median(), "%")
+print("Median Tricaine:", tricainegroup.median(), "%")
+print("Median Ketamin(Lara):", laragroup.median(), "%")
+print("Median Ketamin(Isin):", wgroup_keta.median(), "%")
+
+#Boxplot Control Tricaine Ketamin(Lara) Ketamin(Isin) ab 7
 import matplotlib.pyplot as plt
 import pandas as pd
 
@@ -458,12 +616,11 @@ tricainegroup = tricaine.groupby("recording")["dead_next_day"].mean() * 100
 laragroup = lara_keta.groupby("recording")["dead_next_day"].mean() * 100
 
 plt.figure(figsize=(12, 6))
-
 plt.boxplot(
     [controlgroup, tricainegroup, laragroup, wgroup_keta], tick_labels=["Control (n = 20 Recordings, 70 Fische)",
-                                                               "Tricaine (n = 12 Recordings, 53 Fische",
-                                                               "Ketamin(Lara) (n = 6 Recordings, 25 Fische)",
-                                                               "Ketamin(Isin) (n = 12 Recordings, 51 Fische)"],
+                                                                           "Tricaine (n = 12 Recordings, 53 Fische)",
+                                                                           "Ketamin(Lara) (n = 6 Recordings, 25 Fische)",
+                                                                           "Ketamin(Isin) (n = 12 Recordings, 51 Fische)"],
     patch_artist=True,
     boxprops=dict(facecolor="lightblue", color="steelblue"),
     medianprops=dict(color="steelblue"),
@@ -473,8 +630,7 @@ plt.boxplot(
                     markeredgecolor="steelblue"))
 
 plt.ylabel("Mortalitätsrate [%]")
-plt.title("Mortalitätsrate von Kontroll- und Ketamingruppe")
-
+plt.title("Mortalitätsrate von Kontroll-, Tricain- und Ketamingruppen")
 plt.show()
 
 print("Median Control:", controlgroup.median(), "%")
@@ -533,7 +689,6 @@ import matplotlib.pyplot as plt
 import upsetplot as upset
 import pandas as pd
 
-# CSV-Datei einlesen
 data = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv", delimiter=';')
 
 # Nur lebende Fische ab Recording 7
@@ -603,7 +758,7 @@ print("Tail vs Brain:", r1)
 print("Tail vs Body:", r2)
 print("Brain vs Body:", r3)
 
-# Mann Whitney U Test
+# Mann Whitney U Test (Anzahl der Wellen - lebenden und verstorbenen Fische)
 from scipy.stats import mannwhitneyu
 import pandas as pd
 
@@ -627,11 +782,34 @@ print("Tail:", u_tail)
 print("Brain:", u_brain)
 print("Body:", u_body)
 
-# Fischer Exakt Test
+#Mann Whitney U Test (meine Daten vs Laras Daten)
+import pandas as pd
+from scipy.stats import mannwhitneyu
+
+isin = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv", delimiter=';')
+lara = pd.read_csv("A:\\shared\\iyorulmaz\\from_natalie\\lara_ullmann_recordings\\ketamine_shock_screening_results.csv" , delimiter=';')
+
+isin = isin[(isin["recording"] > 6)]
+isin = isin.drop(index=[41, 42, 47, 59, 60, 67])
+
+alive_isin = isin[isin["dead_next_day"] == 0]
+dead_isin = isin[isin["dead_next_day"] == 1]
+
+alive_lara = lara[lara["dead_next_day"] == 0]
+dead_lara = lara[lara["dead_next_day"] == 1]
+
+for region in ["amount_tail", "amount_brain", "amount_body"]:
+    print(region)
+    print("Isin:" , mannwhitneyu(alive_isin[region], dead_isin[region]).pvalue)
+    print("Lara:" , mannwhitneyu(alive_lara[region], dead_lara[region]).pvalue)
+
+# Fischer Exakt Test (Zusammenhang zw Auftreten von Wellen und dem Überlebensstatus)
 import pandas as pd
 from scipy.stats import fisher_exact
 
 fi = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv", delimiter=';')
+fi = fi[(fi["recording"] > 6)]
+fi = fi.drop(index=[41, 42, 47, 59, 60, 67])
 
 # Alive und Dead
 fi["survival"] = fi["dead_next_day"]
@@ -644,3 +822,25 @@ table = pd.crosstab(fi["dead_next_day"], fi["wave"])
 print(table)
 
 print(fisher_exact(table))
+
+#Fischer Exact Test (meine Daten und Laras Daten)
+import pandas as pd
+from scipy.stats import fisher_exact
+
+iy = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv", delimiter=';')
+lu = pd.read_csv("A:\\shared\\iyorulmaz\\from_natalie\\lara_ullmann_recordings\\ketamine_shock_screening_results.csv" , delimiter=';')
+
+iy = iy[(iy["recording"] > 6)]
+iy = iy.drop(index=[41, 42, 47, 59, 60, 67])
+
+#Wellen vorhanden oder nicht
+iy["wave"] = iy["wave_presence"] > 0
+lu["wave"] = lu["wave_presence"] > 0
+
+table_iy = pd.crosstab(iy["dead_next_day"], iy["wave"])
+table_lu = pd.crosstab(lu["dead_next_day"], lu["wave"])
+
+print("Isin:", fisher_exact(table_iy))
+print("Lara:", fisher_exact(table_lu))
+
+
