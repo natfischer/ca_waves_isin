@@ -54,14 +54,7 @@ death_data_wketamin = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv"
 group_all = death_data_wketamin.groupby("recording")["dead_next_day"].mean()*100
 print(group_all)
 
-
 #death_data_wketamin.shape -> (25,15) = 25 Reihen , 15 Spalten
-
-#Mortalitätsrate von rec1
-mort_rate_rec1 = rec1["dead_next_day"].mean()*100
-print(mort_rate_rec1)
-
-#death_data_wketamin[death_data_wketamin['recording'] == '1']
 
 #Loopen
 import pandas as pd
@@ -74,14 +67,6 @@ for i in range(len(recording)): #len zählt wie viele unterschiedliche rec
     data = death_data_wketamin[death_data_wketamin["recording"] == rec] # behält die zeilen, die True ist
     mortality =data["dead_next_day"].mean()*100
     print(rec,mortality)
-
-#Boxplot
-fig, axs = plt.subplots()
-ax.boxplot(...)
-
-ax.set.xlabel("")
-ax.set.ylabel("")
-plt.show()
 
 # Boxplot nur Ketamin alle rec
 import pandas as pd
@@ -286,79 +271,6 @@ plt.title('Mortality rate')
 plt.ylabel('Mortality [%]')
 plt.show()
 
-# Boxplot Wellentypen PINK ab rec 7
-
-import pandas as pd
-import matplotlib.pyplot as plt
-
-wellen = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv" , delimiter=';')
-
-wellen = wellen[(wellen ["recording"] > 6)]
-wellen = wellen.drop(index=[41, 42, 47, 59, 60, 67])
-
-plt.boxplot([wellen["amount_tail"],
-             wellen["amount_brain"],
-             wellen["amount_body"]],
-            tick_labels=["Schwanzwellen", "Hirnwellen", "Körperwellen"],
-            patch_artist=True,
-            boxprops=dict(facecolor="pink", color="deeppink"),
-            medianprops=dict(color="deeppink"),
-            whiskerprops=dict(color="deeppink"),
-            capprops=dict(color="deeppink"),
-            flierprops=dict(markerfacecolor="deeppink",
-                            markeredgecolor="deeppink"))
-
-plt.ylabel("Anzahl der Wellen")
-plt.title("Verteilung der verschiedenen Wellentypen bei 51 Fischen")
-plt.show()
-
-#Boxplot Wellentypen Babyblue alle rec
-import pandas as pd
-import matplotlib.pyplot as plt
-
-wellen = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv" , delimiter=';')
-
-wellen = wellen.drop(index=[7, 11,18,24,41, 42, 47, 59, 60, 67])
-
-plt.boxplot([wellen["amount_tail"],
-             wellen["amount_brain"],
-             wellen["amount_body"]],
-            tick_labels=["Schwanzwellen", "Hirnwellen", "Körperwellen"],
-            patch_artist=True,
-            boxprops=dict(facecolor="lightblue", color="steelblue"),
-            medianprops=dict(color="steelblue"),
-            whiskerprops=dict(color="steelblue"),
-            capprops=dict(color="steelblue"),
-            flierprops=dict(markerfacecolor="lightblue",
-                            markeredgecolor="steelblue"))
-plt.ylabel("Anzahl der Wellen")
-plt.title("Verteilung der verschiedenen Wellentypen bei 77 Fischen")
-plt.show()
-
-# Boxplot Wellentypen BABYBLUE ab rec 7
-import pandas as pd
-import matplotlib.pyplot as plt
-
-wellen = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv" , delimiter=';')
-
-wellen = wellen[(wellen ["recording"] > 6)]
-wellen = wellen.drop(index=[41, 42, 47, 59, 60, 67])
-
-plt.boxplot([wellen["amount_tail"],
-             wellen["amount_brain"],
-             wellen["amount_body"]],
-            tick_labels=["Schwanzwellen", "Hirnwellen", "Körperwellen"],
-            patch_artist=True,
-            boxprops=dict(facecolor="lightblue", color="steelblue"),
-            medianprops=dict(color="steelblue"),
-            whiskerprops=dict(color="steelblue"),
-            capprops=dict(color="steelblue"),
-            flierprops=dict(markerfacecolor="lightblue",
-                            markeredgecolor="steelblue"))
-plt.ylabel("Anzahl der Wellen")
-plt.title("Verteilung der verschiedenen Wellentypen bei 51 Fischen")
-plt.show()
-
 #Boxplot Ketamin alle rec
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -411,7 +323,7 @@ plt.boxplot(
 
 plt.title("Mortalitätsrate mit Ketamin")
 plt.ylabel("Mortalitätsrate [%]")
-plt.xlabel("Ketamin (12 Recordings, 37 Fische)")
+plt.xlabel("Ketamin (12 Recordings, 51 Fische)")
 plt.xticks([])
 plt.show()
 
@@ -540,7 +452,7 @@ plt.figure(figsize=(12, 6))
 
 plt.boxplot(
     [controlgroup, tricainegroup, wgroup_keta], tick_labels=[ "Control (n = 20 Recordings, 70 Fische)",
-                                                              "Tricaine (n = 12 Recordings, 53 Fische",
+                                                              "Tricaine (n = 12 Recordings, 53 Fische)",
                                                               "Ketamin (n = 12 Recordings, 51 Fische)"],
     patch_artist=True,
     boxprops=dict(facecolor="lightblue", color="steelblue"),
@@ -637,92 +549,6 @@ print("Median Control:", controlgroup.median(), "%")
 print("Median Tricaine:", tricainegroup.median(), "%")
 print("Median Ketamin(Lara):", laragroup.median(), "%")
 print("Median Ketamin(Isin):", wgroup_keta.median(), "%")
-
-#Upset-Plot - Dead
-import pandas as pd
-import matplotlib.pyplot as plt
-import upsetplot as upset
-import numpy as np
-
-# CSV-Datei einlesen
-data = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv", delimiter=';')
-
-# Nur tote Fische ab Recording 7
-data = data[(data["recording"] > 6) & (data["dead_next_day"] == 1)]
-
-# Bestimmte Zeilen entfernen
-data = data.drop(index=[41, 42, 47, 59, 60, 67])
-
-# Gewünschte Spalten
-regions = data[["recording", "fish_number", "dead_next_day", "amount_tail", "amount_brain", "amount_body"]]
-
-# Boolean
-regions["tail"] = regions["amount_tail"] > 0
-regions["brain"] = regions["amount_brain"] > 0
-regions["body"] = regions["amount_body"] > 0
-
-# Keine Welle
-regions["no_wave"] = False
-
-regions.loc[
-    (regions["tail"] == False) &
-    (regions["brain"] == False) &
-    (regions["body"] == False), "no_wave"] = True
-
-# Daten für UpSetPlot auswählen
-upset_data = regions[["tail", "brain", "body", "no_wave"]]
-
-upset_data = upset.from_indicators(upset_data)
-
-plot_upset = upset.UpSet(
-    upset_data,
-    subset_size="count") # zählt die fische pro kombi
-
-plot_upset.plot()
-plt.ylabel('Anzahl der Fische')
-plt.xlabel('Gesamtanzahl der Fische pro Kategorie') #PROBLEEEEM
-plt.show()
-
-
-#Upset-Plot - Alive
-import matplotlib.pyplot as plt
-import upsetplot as upset
-import pandas as pd
-
-data = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv", delimiter=';')
-
-# Nur lebende Fische ab Recording 7
-data = data[(data["recording"] > 6) & (data["dead_next_day"] == 0)]
-
-# Gewünschte Spalten
-regions = data[["recording", "fish_number", "dead_next_day", "amount_tail", "amount_brain", "amount_body"]]
-
-# Boolean
-regions["tail"] = regions["amount_tail"] > 0
-regions["brain"] = regions["amount_brain"] > 0
-regions["body"] = regions["amount_body"] > 0
-
-# Keine Welle
-regions["no_wave"] = False
-
-regions.loc[
-    (regions["tail"] == False) &
-    (regions["brain"] == False) &
-    (regions["body"] == False), "no_wave"] = True
-
-# Daten für UpSetPlot auswählen
-upset_data = regions[["tail", "brain", "body", "no_wave"]]
-
-upset_data = upset.from_indicators(upset_data)
-
-plot = upset.UpSet(
-    upset_data,
-    subset_size="count") # zählt die fische pro kombi
-
-plot.plot()
-plt.ylabel('Anzahl der Fische')
-plt.xlabel('Gesamtanzahl der Fische pro Kategorie') #PROBLEEEEM
-plt.show()
 
 #Friedman Test (Unterscheidet sich die Anzahl der Calciumwellen zwischen Tail, Brain und Body?)
 from scipy import stats
@@ -844,3 +670,300 @@ print("Isin:", fisher_exact(table_iy))
 print("Lara:", fisher_exact(table_lu))
 
 
+# UpSet-Plot - Dead (37 Fische)
+import pandas as pd
+import matplotlib.pyplot as plt
+import upsetplot as upset
+
+# CSV-Datei einlesen
+data = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv", delimiter=';')
+
+# Nur tote Fische ab Recording 7
+data = data[(data["recording"] > 6) & (data["dead_next_day"] == 1)]
+
+# Bestimmte Zeilen entfernen
+data = data.drop(index=[41, 42, 47, 59, 60, 67])
+
+# Gewünschte Spalten
+regions = data[["recording", "fish_number", "dead_next_day", "amount_tail", "amount_brain", "amount_body"]]
+
+# Boolean
+regions["Schwanz"] = regions["amount_tail"] > 0
+regions["Gehirn"] = regions["amount_brain"] > 0
+regions["Körper"] = regions["amount_body"] > 0
+
+# Keine Welle
+regions.loc[(regions["Schwanz"] == False) &
+            (regions["Gehirn"] == False) &
+            (regions["Körper"] == False), "keine Welle"] = True
+
+# Daten auswählen
+upset_data = regions[["keine Welle", "Körper", "Gehirn", "Schwanz"]]
+
+#upset_data = upset.from_indicators(upset_data)
+upset_data = upset.from_indicators(upset_data, data=pd.Series(100 / len(regions), index=regions.index))
+
+# UpSet-Plot
+plot_result = upset.UpSet(upset_data, subset_size="sum", sort_categories_by=None).plot()
+
+plot_result["intersections"].set_ylim(0, 100)
+plot_result["totals"].set_xlim(0, 100)
+plot_result["intersections"].set_ylabel("Relativer Anteil der Fische [%]")
+plot_result["totals"].set_xlabel("Gesamte Wahscheilichkeiten [%]")
+
+plt.suptitle("Tote Fische")
+plt.show()
+
+
+#Upset-Plot - Alive (14 lebende Fische - nur der eine hat wellen gezeigt)
+import matplotlib.pyplot as plt
+import upsetplot as upset
+import pandas as pd
+
+data = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv", delimiter=';')
+
+# Nur lebende Fische ab Recording 7
+data = data[(data["recording"] > 6) & (data["dead_next_day"] == 0)]
+
+# Gewünschte Spalten
+regions = data[["recording", "fish_number", "dead_next_day", "amount_tail", "amount_brain", "amount_body"]]
+
+# Boolean
+regions["Schwanz"] = regions["amount_tail"] > 0
+regions["Gehirn"] = regions["amount_brain"] > 0
+regions["Körper"] = regions["amount_body"] > 0
+
+# Keine Welle
+regions.loc[(regions["Schwanz"] == False) &
+            (regions["Gehirn"] == False) &
+            (regions["Körper"] == False), "keine Welle"] = True
+
+# Daten auswählen
+upset_data = regions[["keine Welle", "Körper", "Gehirn", "Schwanz"]]
+
+#upset_data = upset.from_indicators(upset_data)
+upset_data = upset.from_indicators(upset_data, data=pd.Series(100 / len(regions), index=regions.index))
+
+# UpSet-Plot
+plot_result = upset.UpSet(upset_data, subset_size="sum", sort_categories_by=None).plot()
+
+plot_result["intersections"].set_ylim(0, 100)
+plot_result["totals"].set_xlim(0, 100)
+plot_result["intersections"].set_ylabel("Relativer Anteil der Fische [%]")
+plot_result["totals"].set_xlabel("Gesamte Wahscheilichkeiten [%]")
+plt.suptitle("Lebende Fische")
+plt.show()
+
+#Upsetplot alle rec
+import matplotlib.pyplot as plt
+import upsetplot as upset
+import pandas as pd
+
+# CSV-Datei einlesen
+data = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv", delimiter=';')
+
+data = data[(data["recording"]> 0) & (data["dead_next_day"] == 1)]
+
+# Bestimmte Zeilen entfernen
+data = data.drop(index=[5, 9,14, 19, 41, 42, 47, 59, 60, 67])
+# Gewünschte Spalten
+regions = data[["recording", "fish_number", "dead_next_day", "amount_tail", "amount_brain", "amount_body"]]
+
+# Boolean
+regions["Schwanz"] = regions["amount_tail"] > 0
+regions["Gehirn"] = regions["amount_brain"] > 0
+regions["Körper"] = regions["amount_body"] > 0
+
+# Keine Welle
+regions.loc[(regions["Schwanz"] == False) &
+            (regions["Gehirn"] == False) &
+            (regions["Körper"] == False), "keine Welle"] = True
+
+# Daten auswählen
+upset_data = regions[["keine Welle", "Körper", "Gehirn", "Schwanz"]]
+
+#upset_data = upset.from_indicators(upset_data)
+upset_data = upset.from_indicators(upset_data, data=pd.Series(100 / len(regions), index=regions.index))
+
+# UpSet-Plot
+plot_result = upset.UpSet(upset_data, subset_size="sum", sort_categories_by=None).plot()
+
+plot_result["intersections"].set_ylim(0, 100)
+plot_result["totals"].set_xlim(0, 100)
+plot_result["intersections"].set_ylabel("Relativer Anteil der Fische [%]")
+plot_result["totals"].set_xlabel("Gesamte Wahscheilichkeiten [%]")
+
+plt.suptitle("Tote Fische")
+plt.show()
+
+#Dead_combied
+# UpSet-Plot - Dead (37 Fische)
+import pandas as pd
+import matplotlib.pyplot as plt
+import upsetplot as upset
+
+# CSV-Datei einlesen
+data = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv", delimiter=';')
+
+# Nur tote Fische ab Recording 7
+data = data[(data["recording"] > 0) & (data["dead_combined"] == 1)]
+
+# Bestimmte Zeilen entfernen
+data = data.drop(index=[7, 11, 18, 24, 42, 47, 59, 60, 67])
+
+# Gewünschte Spalten
+regions = data[["recording", "fish_number", "dead_combined", "amount_tail", "amount_brain", "amount_body"]]
+
+# Boolean
+regions["Schwanz"] = regions["amount_tail"] > 0
+regions["Gehirn"] = regions["amount_brain"] > 0
+regions["Körper"] = regions["amount_body"] > 0
+
+# Keine Welle
+regions.loc[(regions["Schwanz"] == False) &
+            (regions["Gehirn"] == False) &
+            (regions["Körper"] == False), "keine Welle"] = True
+
+# Daten auswählen
+upset_data = regions[["keine Welle", "Körper", "Gehirn", "Schwanz"]]
+
+#upset_data = upset.from_indicators(upset_data)
+upset_data = upset.from_indicators(upset_data, data=pd.Series(100 / len(regions), index=regions.index))
+
+# UpSet-Plot
+plot_result = upset.UpSet(upset_data, subset_size="sum", sort_categories_by=None).plot()
+
+plot_result["intersections"].set_ylim(0, 100)
+plot_result["totals"].set_xlim(0, 100)
+plot_result["intersections"].set_ylabel("Relativer Anteil der Fische [%]")
+plot_result["totals"].set_xlabel("Gesamte Wahscheilichkeiten [%]")
+
+plt.suptitle("Tote Fische")
+plt.show()
+
+# Boxplot Wellentypen PINK ab rec 7
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+wellen = pd.read_csv("A:\\shared\\iyorulmaz\\from_natalie\\lara_ullmann_recordings\\ketamine_shock_screening_results.csv" , delimiter=';')
+
+wellen = wellen[(wellen ["recording"] > 0)]
+
+plt.boxplot([wellen["amount_tail"],
+             wellen["amount_brain"],
+             wellen["amount_body"]],
+            tick_labels=["Schwanzwellen", "Hirnwellen", "Körperwellen"],
+            patch_artist=True,
+            boxprops=dict(facecolor="pink", color="deeppink"),
+            medianprops=dict(color="deeppink"),
+            whiskerprops=dict(color="deeppink"),
+            capprops=dict(color="deeppink"),
+            flierprops=dict(markerfacecolor="deeppink",
+                            markeredgecolor="deeppink"))
+
+plt.ylabel("Anzahl der Wellen")
+plt.title("Verteilung der verschiedenen Wellentypen bei 25 Fischen")
+plt.show()
+
+# Boxplot Wellentypen PINK ab rec 7 tote fische
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+wellen = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv" , delimiter=';')
+
+wellen = wellen[(wellen ["recording"] > 6) & (wellen ["dead_next_day"] == 1)]
+wellen = wellen.drop(index=[41, 42, 47, 59, 60, 67])
+
+plt.boxplot([wellen["amount_tail"],
+             wellen["amount_brain"],
+             wellen["amount_body"]],
+            tick_labels=["Schwanzwellen", "Hirnwellen", "Körperwellen"],
+            patch_artist=True,
+            boxprops=dict(facecolor="pink", color="deeppink"),
+            medianprops=dict(color="deeppink"),
+            whiskerprops=dict(color="deeppink"),
+            capprops=dict(color="deeppink"),
+            flierprops=dict(markerfacecolor="deeppink",
+                            markeredgecolor="deeppink"))
+
+plt.ylabel("Anzahl der Wellen pro Fisch")
+plt.title("Verteilung der verschiedenen Wellentypen bei 37 verstorbenen Fischen")
+plt.show()
+
+# Boxplot Wellentypen PINK ab rec 7 überlebende fische
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+wellen = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv" , delimiter=';')
+
+wellen = wellen[(wellen ["recording"] > 6) & (wellen ["dead_next_day"] == 0)]
+#wellen = wellen.drop(index=[41, 42, 47, 59, 60, 67])
+
+plt.boxplot([wellen["amount_tail"],
+             wellen["amount_brain"],
+             wellen["amount_body"]],
+            tick_labels=["Schwanzwellen", "Hirnwellen", "Körperwellen"],
+            patch_artist=True,
+            boxprops=dict(facecolor="pink", color="deeppink"),
+            medianprops=dict(color="deeppink"),
+            whiskerprops=dict(color="deeppink"),
+            capprops=dict(color="deeppink"),
+            flierprops=dict(markerfacecolor="deeppink",
+                            markeredgecolor="deeppink"))
+
+plt.ylabel("Anzahl der Wellen pro Fisch")
+plt.title("Verteilung der verschiedenen Wellentypen bei 14 überlebenden Fischen")
+plt.show()
+
+# Boxplot Wellentypen PINK Controlgruppe verstorbene
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+wellen = pd.read_csv("A:\\shared\\iyorulmaz\\Isin_ohneKeta.csv" , delimiter=';')
+
+wellen = wellen[(wellen ["recording"] > 0) & (wellen ["dead_next_day"] == 1)]
+
+plt.boxplot([wellen["amount_tail"],
+             wellen["amount_brain"],
+             wellen["amount_body"]],
+            tick_labels=["Schwanzwellen", "Hirnwellen", "Körperwellen"],
+            patch_artist=True,
+            boxprops=dict(facecolor="pink", color="deeppink"),
+            medianprops=dict(color="deeppink"),
+            whiskerprops=dict(color="deeppink"),
+            capprops=dict(color="deeppink"),
+            flierprops=dict(markerfacecolor="deeppink",
+                            markeredgecolor="deeppink"))
+
+plt.ylabel("Anzahl der Wellen pro Fisch")
+plt.title("Verteilung der verschiedenen Wellentypen bei 7 verstorbenen Fischen")
+plt.show()
+
+# Boxplot Wellentypen PINK Controlgruppe überlebende
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+wellen = pd.read_csv("A:\\shared\\iyorulmaz\\Isin_ohneKeta.csv" , delimiter=';')
+
+wellen = wellen[(wellen ["recording"] > 0) & (wellen ["dead_next_day"] == 0)]
+
+plt.boxplot([wellen["amount_tail"],
+             wellen["amount_brain"],
+             wellen["amount_body"]],
+            tick_labels=["Schwanzwellen", "Hirnwellen", "Körperwellen"],
+            patch_artist=True,
+            boxprops=dict(facecolor="pink", color="deeppink"),
+            medianprops=dict(color="deeppink"),
+            whiskerprops=dict(color="deeppink"),
+            capprops=dict(color="deeppink"),
+            flierprops=dict(markerfacecolor="deeppink",
+                            markeredgecolor="deeppink"))
+
+plt.ylabel("Anzahl der Wellen pro Fisch")
+plt.title("Verteilung der verschiedenen Wellentypen bei 7 überlebenden Fischen")
+plt.show()

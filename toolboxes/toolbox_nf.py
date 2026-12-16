@@ -9,6 +9,7 @@ import pandas as pd
 import h5py
 import scipy
 from skimage import io
+import math
 import upsetplot as upset
 
 # function for saving data as HDF5 (stolen from David)
@@ -197,7 +198,7 @@ def plot_upset(data_df, which_dead, dead_alive, plot_rel, colour=["#060606", "au
                     x_pos = patch.get_x() + patch.get_width() / 4
                     y = hatch_height
                     val = round(y / 100 * n)
-                    ci_up, ci_low = Stats.calc_wilson_interval_95(self, val, n)
+                    ci_up, ci_low = calc_wilson_interval_95(val, n)
                     ci_up = ci_up * 100
                     ci_low = ci_low * 100
                     yerr = np.array([[max(0.0, y - ci_low)], [max(0.0, ci_up - y)]])
@@ -208,7 +209,7 @@ def plot_upset(data_df, which_dead, dead_alive, plot_rel, colour=["#060606", "au
                     x_pos = patch.get_x() + 3 * (patch.get_width() / 4)
                     y = height
                     val = round(y / 100 * n)
-                    ci_up, ci_low = Stats.calc_wilson_interval_95(self, val, n)
+                    ci_up, ci_low = calc_wilson_interval_95(val, n)
                     ci_up = ci_up * 100
                     ci_low = ci_low * 100
                     yerr = np.array([[max(0.0, y - ci_low)], [max(0.0, ci_up - y)]])
@@ -235,7 +236,7 @@ def plot_upset(data_df, which_dead, dead_alive, plot_rel, colour=["#060606", "au
                 x_pos = patch.get_x() + patch.get_width() / 2
                 y = patch.get_height()
                 val = round(y / 100 * n)
-                ci_up, ci_low = calc_wilson_interval_95.calc_wilson_interval_95(val, n)
+                ci_up, ci_low = calc_wilson_interval_95(val, n)
                 ci_up = ci_up * 100
                 ci_low = ci_low * 100
                 yerr = np.array([[max(0.0, y - ci_low)], [max(0.0, ci_up - y)]])
@@ -257,13 +258,13 @@ def plot_upset(data_df, which_dead, dead_alive, plot_rel, colour=["#060606", "au
                     x_pos = patch.get_x() + patch.get_width() / 2
                     y = patch.get_height()
                     val = round(y / 100 * n)
-                    ci_up, ci_low = calc_wilson_interval_95.calc_wilson_interval_95(val, n)
+                    ci_up, ci_low = calc_wilson_interval_95(val, n)
                     ci_up = ci_up * 100
                     ci_low = ci_low * 100
                     yerr = np.array([[max(0.0, y - ci_low)], [max(0.0, ci_up - y)]])
                     inter_ax.errorbar(x_pos, y, yerr=yerr, ecolor="magenta", elinewidth=2, capthick=2, fmt="none")
 
-   return fig_upset, wave_upset, filter_df, wave_cats2
+        return fig_upset, wave_upset, filter_df, wave_cats2
 
 # Wilson Confidence Interval (credit to David)
 # for mathematics: google "confidence interval proportion" :)
