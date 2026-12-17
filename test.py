@@ -1,5 +1,6 @@
 import upset
 from scipy.stats import friedmanchisquare
+from statsmodels.nonparametric.linbin import nobs
 from upsetplot import from_indicators, UpSet
 
 import toolboxes.toolbox_nf as nf
@@ -967,3 +968,262 @@ plt.boxplot([wellen["amount_tail"],
 plt.ylabel("Anzahl der Wellen pro Fisch")
 plt.title("Verteilung der verschiedenen Wellentypen bei 7 überlebenden Fischen")
 plt.show()
+
+#Boxplot mit Subgroups zu Wellentypen (tot und überlebende nedeneinander ab rec 7) = zwei getrennte Boxplot nebeneinander
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sub = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv" , delimiter=';')
+
+#Daten auswählen
+dead = sub[(sub["recording"] > 6) & (sub["dead_next_day"] == 1)]
+alive = sub[(sub["recording"] > 6) & (sub["dead_next_day"] == 0)]
+
+#Wellentypen
+spalten = ["amount_tail" , "amount_brain", "amount_body"]
+label = ["Schwanzwellen" , "Hirnwellen" , "Körperwellen"]
+
+fig, axs = plt.subplots(1,2,figsize=(8,6), sharey=True)
+
+#Überlebende Fische
+axs[0].boxplot([alive[spalt] for spalt in spalten], patch_artist=True)
+axs[0].set_xticklabels(label)
+axs[0].set_title("Überlebende Fische (n = 14")
+
+#Verstorbene Fische
+axs[1].boxplot([dead[spalt] for spalt in spalten], patch_artist=True)
+axs[1].set_xticklabels(label)
+axs[1].set_title("Verstorbene Fische (n = 37")
+
+axs[0].set_ylabel("Anzahl der Wellen pro Fisch")
+plt.tight_layout()
+plt.show()
+
+#Seaborn Boxplot
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+sub = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv", delimiter=';')
+
+# Daten auswählen
+sub = sub[sub["recording"] > 6]
+
+# Überlebensstatus
+sub["Überlebensstatus"] = ["Überlebend" if x == 0 else "Verstorben" for x in sub["dead_next_day"]]
+
+# Boxplot benennen
+plot_data = sub.melt(
+    id_vars="Überlebensstatus",
+    value_vars=["amount_tail", "amount_brain", "amount_body"],
+    var_name="Wellentyp",
+    value_name="Anzahl")
+
+# Wellentypen umbenennen
+plot_data["Wellentyp"] = plot_data["Wellentyp"].replace({
+    "amount_tail": "Schwanzwelle",
+    "amount_brain": "Hirnwelle",
+    "amount_body": "Körperwelle"})
+
+# Boxplot
+sns.boxplot(data=plot_data, x="Wellentyp", y="Anzahl", hue="Überlebensstatus", palette=["deeppink" , "pink"])
+
+plt.xlabel("Wellentyp")
+plt.ylabel("Anzahl der Wellen pro Fisch")
+plt.title("Verteilung der verschiedenen Wellentypen")
+
+plt.show()
+
+# Statistischer Test: Control vs. Ketamin(Isin)
+import pandas as pd
+from statsmodels.stats.proportion import proportions_ztest
+
+keta = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv", delimiter=";")
+
+control = pd.read_csv( "A:\\shared\\iyorulmaz\\natalie_marius_ohneketa.csv", delimiter=";")
+
+# Nur Recordings ab 7
+keta = keta[keta["recording"] > 6]
+control = control[control["recording"] > 6]
+
+# Anzahl tote Fische
+dead_ketamin = (keta["dead_next_day"] == 1).sum()
+dead_control = (control["dead_next_day"] == 1).sum()
+
+# Gesamtzahl der Fische
+n_ketamin = len(keta)
+n_control = len(control)
+
+# Two-Proportion Z-Test
+count = [dead_ketamin, dead_control]
+nobs = [n_ketamin, n_control]
+
+stat, pval = proportions_ztest(count, nobs)
+
+print("Z-statistic:", stat)
+print("p-value:", pval)
+
+# Statistischer Test: Tricaine vs. Ketamin(Isin)
+import pandas as pd
+from statsmodels.stats.proportion import proportions_ztest
+
+keta = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv", delimiter=";")
+
+tricain = pd.read_csv( "A:\\shared\\iyorulmaz\\tricaine.csv", delimiter=";")
+
+# Nur Recordings ab 7
+keta = keta[keta["recording"] > 6]
+tricain = tricain[tricain["recording"] > 6]
+
+# Anzahl tote Fische
+dead_ketamin = (keta["dead_next_day"] == 1).sum()
+dead_tricain = (tricain["dead_next_day"] == 1).sum()
+
+# Gesamtzahl der Fische
+n_ketamin = len(keta)
+n_tricain = len(tricain)
+
+# Two-Proportion Z-Test
+count = [dead_ketamin, dead_tricain]
+nobs = [n_ketamin, n_tricain]
+
+stat, pval = proportions_ztest(count, nobs)
+
+print("Z-statistic:", stat)
+print("p-value:", pval)
+
+
+# Statistischer Test: Ketamin(Lara) vs. Ketamin(Isin)
+import pandas as pd
+from statsmodels.stats.proportion import proportions_ztest
+
+keta = pd.read_csv("A:\\shared\\iyorulmaz\\Isins_Excel_Chart.csv", delimiter=";")
+
+ketam = pd.read_csv( "A:\\shared\\iyorulmaz\\from_natalie\\lara_ullmann_recordings\\ketamine_shock_screening_results.csv", delimiter=";")
+
+# Nur Recordings ab 7
+keta = keta[keta["recording"] > 6]
+ketam = ketam[ketam["recording"] > 6]
+
+# Anzahl tote Fische
+dead_ketamin = (keta["dead_next_day"] == 1).sum()
+dead_ketam = (ketam["dead_next_day"] == 1).sum()
+
+# Gesamtzahl der Fische
+n_ketamin = len(keta)
+n_ketam = len(ketam)
+
+# Two-Proportion Z-Test
+count = [dead_ketamin, dead_ketam]
+nobs = [n_ketamin, n_ketam]
+
+stat, pval = proportions_ztest(count, nobs)
+
+print("Z-statistic:", stat)
+print("p-value:", pval)
+
+
+# Statistischer Test: Ketamin(Lara) vs Tricain
+import pandas as pd
+from statsmodels.stats.proportion import proportions_ztest
+
+tricain = pd.read_csv( "A:\\shared\\iyorulmaz\\tricaine.csv", delimiter=";")
+
+ketam = pd.read_csv( "A:\\shared\\iyorulmaz\\from_natalie\\lara_ullmann_recordings\\ketamine_shock_screening_results.csv", delimiter=";")
+
+# Nur Recordings ab 7
+tricain = tricain[tricain["recording"] > 6]
+ketam = ketam[ketam["recording"] > 6]
+
+# Anzahl tote Fische
+dead_tricain = (tricain["dead_next_day"] == 1).sum()
+dead_ketam = (ketam["dead_next_day"] == 1).sum()
+
+# Gesamtzahl der Fische
+n_tricain = len(tricain)
+n_ketam = len(ketam)
+
+# Two-Proportion Z-Test
+count = [dead_tricain, dead_ketam]
+nobs = [n_tricain, n_ketam]
+
+stat, pval = proportions_ztest(count, nobs)
+
+print("Z-statistic:", stat)
+print("p-value:", pval)
+
+# Statistischer Test: Ketamin(Lara) vs Control
+import pandas as pd
+from statsmodels.stats.proportion import proportions_ztest
+
+control = pd.read_csv( "A:\\shared\\iyorulmaz\\natalie_marius_ohneketa.csv", delimiter=";")
+
+ketam = pd.read_csv( "A:\\shared\\iyorulmaz\\from_natalie\\lara_ullmann_recordings\\ketamine_shock_screening_results.csv", delimiter=";")
+
+# Nur Recordings ab 7
+control = control[control["recording"] > 6]
+ketam = ketam[ketam["recording"] > 6]
+
+# Anzahl tote Fische
+dead_control = (control["dead_next_day"] == 1).sum()
+dead_ketam = (ketam["dead_next_day"] == 1).sum()
+
+# Gesamtzahl der Fische
+n_control = len(control)
+n_ketam = len(ketam)
+
+# Two-Proportion Z-Test
+count = [dead_control, dead_ketam]
+nobs = [n_control, n_ketam]
+
+stat, pval = proportions_ztest(count, nobs)
+
+print("Z-statistic:", stat)
+print("p-value:", pval)
+
+# Statistischer Test: Tricaine vs Control
+import pandas as pd
+from statsmodels.stats.proportion import proportions_ztest
+
+control = pd.read_csv( "A:\\shared\\iyorulmaz\\natalie_marius_ohneketa.csv", delimiter=";")
+
+tricain = pd.read_csv( "A:\\shared\\iyorulmaz\\tricaine.csv", delimiter=";")
+
+# Nur Recordings ab 7
+control = control[control["recording"] > 6]
+tricain = tricain[tricain["recording"] > 6]
+
+# Anzahl tote Fische
+dead_control = (control["dead_next_day"] == 1).sum()
+dead_tricain = (tricain["dead_next_day"] == 1).sum()
+
+# Gesamtzahl der Fische
+n_control = len(control)
+n_tricain = len(tricain)
+
+# Two-Proportion Z-Test
+count = [dead_control, dead_tricain]
+nobs = [n_control, n_tricain]
+
+stat, pval = proportions_ztest(count, nobs)
+
+print("Z-statistic:", stat)
+print("p-value:", pval)
+
+#Bonferroni
+import numpy as np
+
+# Example p-values from multiple tests
+p_values = np.array([0.000083, 0.64, 0.64, 0.87, 0.05, 0.00089])
+alpha = 0.05  # Desired significance level
+m = len(p_values)  # Number of tests
+
+# Bonferroni-corrected significance level
+alpha_bonferroni = alpha / m
+
+# Identify significant results
+significant = p_values < alpha_bonferroni
+
+print("Bonferroni-Corrected Significance Level:", alpha_bonferroni)
+print("Significant Tests:", significant)
